@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid Repeater</title>
+  <style>
+    :root {
+      --primary: #6C5CE7;
+      --primary-hover: #5A4AD1;
+      --bg: #1E1E1E;
+      --surface: #2D2D2D;
+      --text: #FFFFFF;
+      --text-secondary: #AAAAAA;
+      --border: #444444;
+      --radius: 8px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      box-sizing: border-box;
+    }
+
+    h2 {
+      margin: 0 0 16px 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: var(--radius);
+      font-size: 14px;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .info-display {
+      margin-bottom: 20px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .info-label {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .buttons {
+      margin-top: auto;
+      display: flex;
+      gap: 12px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    #cancel {
+      background-color: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    #cancel:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .status-msg {
+      font-size: 12px;
+      margin-top: 4px;
+      min-height: 1.2em;
+    }
+
+    .error {
+      color: #ff5252;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Grid Repeater</h2>
+
+  <div class="info-display" style="border: none; background: transparent; padding: 0; margin-bottom: 20px;">
+    <span class="info-label" style="display: block; margin-bottom: 8px;">
+      Select an element in Figma, set grid dimensions, and create an Auto Layout grid instantly.
+    </span>
+  </div>
+
+  <div class="form-group" style="display: flex; gap: 8px;">
+    <div style="flex: 1;">
+      <label for="rows">Rows</label>
+      <input id="rows" type="number" value="5" min="1">
+    </div>
+    <div style="flex: 1;">
+      <label for="cols">Cols</label>
+      <input id="cols" type="number" value="5" min="1">
+    </div>
+    <div style="flex: 1;">
+      <label for="gap">Gap (px)</label>
+      <input id="gap" type="number" value="10" min="0">
+    </div>
+  </div>
+
+  <div class="form-group" style="display: flex; gap: 8px;">
+    <div style="flex: 1;">
+      <label for="border-width">Border W</label>
+      <input id="border-width" type="number" value="0" min="0">
+    </div>
+    <div style="flex: 1;">
+      <label for="border-color">Border Color</label>
+      <div style="display: flex; gap: 4px;">
+        <input id="border-color" type="color" value="#000000" style="padding: 2px; height: 38px;">
+      </div>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button id="cancel">Cancel</button>
+    <button id="repeat-grid" style="background-color: var(--primary); color: white;">Repeat Grid</button>
+  </div>
+
+  <script>
+    document.getElementById('repeat-grid').onclick = () => {
+      const rows = parseInt(document.getElementById('rows').value, 10);
+      const cols = parseInt(document.getElementById('cols').value, 10);
+      const gap = parseInt(document.getElementById('gap').value, 10);
+      const borderWidth = parseInt(document.getElementById('border-width').value, 10);
+      const borderColor = document.getElementById('border-color').value;
+
+      parent.postMessage({
+        pluginMessage: {
+          type: 'repeat-grid',
+          rows,
+          cols,
+          gap,
+          borderWidth,
+          borderColor
+        }
+      }, '*');
+    }
+
+    document.getElementById('cancel').onclick = () => {
+      parent.postMessage({ pluginMessage: { type: 'cancel' } }, '*');
+    }
+  </script>
+</body>
+
+
+</html>

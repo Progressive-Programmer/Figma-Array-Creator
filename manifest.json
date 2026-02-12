@@ -1,0 +1,19 @@
+{
+  "name": "Figma Array Creator",
+  "id": "1602646453484779975",
+  "api": "1.0.0",
+  "main": "code.js",
+  "capabilities": [],
+  "enableProposedApi": false,
+  "documentAccess": "dynamic-page",
+  "editorType": [
+    "figma"
+  ],
+  "ui": "ui.html",
+  "networkAccess": {
+    "allowedDomains": [
+      "https://unpkg.com",
+      "https://www.unpkg.com"
+    ]
+  }
+}
